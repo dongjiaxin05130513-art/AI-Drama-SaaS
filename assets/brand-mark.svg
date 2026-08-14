@@ -1,0 +1,30 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="globe" x1="12" y1="9" x2="53" y2="55" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B2D7B"/>
+      <stop offset="0.5" stop-color="#096FFF"/>
+      <stop offset="1" stop-color="#6A45F5"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="7" y1="42" x2="58" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#21D7F4"/>
+      <stop offset="0.55" stop-color="#3486FF"/>
+      <stop offset="1" stop-color="#8747FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0B2D7B" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <circle cx="32" cy="32" r="24" fill="url(#globe)"/>
+    <path d="M32 8C24.6 14.2 21.5 22.4 21.5 32C21.5 41.6 24.6 49.8 32 56" stroke="white" stroke-opacity="0.58" stroke-width="2"/>
+    <path d="M32 8C39.4 14.2 42.5 22.4 42.5 32C42.5 41.6 39.4 49.8 32 56" stroke="white" stroke-opacity="0.58" stroke-width="2"/>
+    <path d="M10 26.5H54M10 37.5H54" stroke="white" stroke-opacity="0.38" stroke-width="1.5"/>
+    <path d="M7.5 39.5C15.5 48 38 48.7 55.5 35.2" stroke="url(#orbit)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M11 27.5C18.4 21.3 28.3 20.4 39.5 23.8L50.5 31.9L39.2 40C27.2 43.2 17.2 42 9.5 35.7L11 27.5Z" fill="#071B4B" fill-opacity="0.92"/>
+    <rect x="13.8" y="29.5" width="3.8" height="5" rx="1" fill="white" fill-opacity="0.78"/>
+    <rect x="20.1" y="29.5" width="3.8" height="5" rx="1" fill="white" fill-opacity="0.78"/>
+    <rect x="26.4" y="29.5" width="3.8" height="5" rx="1" fill="white" fill-opacity="0.78"/>
+    <path d="M35 24.8L48.2 32L35 39.2V24.8Z" fill="white"/>
+    <circle cx="55.5" cy="35.2" r="4.1" fill="#7447F8" stroke="white" stroke-width="2"/>
+  </g>
+</svg>
