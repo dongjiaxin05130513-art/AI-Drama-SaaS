@@ -22,12 +22,12 @@ const flow = (active=0) => `<div class="panel loop-progress"><div class="panel-h
 
 const pages = {
 dashboard: () => `${title('dashboard','<button class="small-btn">导出决策简报</button><button class="small-btn blue" data-page-jump="market">＋ 新建出海分析</button>')}
-${metrics([['进行中项目','6','+2 本月','▣'],['已分析市场','12','覆盖5个区域','◎'],['待处理高风险','8','其中2项紧急','!'],['项目平均预测ROI','31.8%','+4.2% 较上月','↗']])}
+${metrics([['进行中项目','5','+2 本月','▣'],['已分析市场','12','覆盖5个区域','◎'],['待处理高风险','8','其中2项紧急','!'],['项目平均预测ROI','31.8%','+4.2% 较上月','↗']])}
 <div class="dashboard-grid">
   <section class="panel"><div class="panel-head"><h2>我的短剧项目</h2><button data-page-jump="projects">查看全部 →</button></div>
-    ${project('亿万总裁的秘密新娘','美国 · 霸总爱情','发行前','88','68','30%','秘')}
-    ${project('被遗忘的狼王新娘','美国 / 英国 · 狼人爱情','投放中','84','31','41%','狼',true)}
-    ${project('母亲，请别再伤害我','菲律宾 · 家庭复仇','项目策划','82','24','—','母')}
+    ${project('亿万总裁的秘密新娘','美国 · 霸总爱情','发行前','88','68','30%','us-billionaire.png')}
+    ${project('极夜列车','俄罗斯 · 家庭悬疑','本土化中','85','39','34%','russia-night-train.png')}
+    ${project('消失的第七码头','法国 / 德国 · 艺术犯罪','项目策划','79','46','—','europe-art-crime.png')}
   </section>
   <section class="panel"><div class="panel-head"><h2>AI决策动态</h2><span>持续更新</span></div><div class="activity-list">
     ${activity('↗','美国女性向情感短剧近期竞争热度持续较高。','市场机会雷达 · 12分钟前')}
@@ -39,11 +39,12 @@ ${metrics([['进行中项目','6','+2 本月','▣'],['已分析市场','12','�
 </div>`,
 
 projects: () => `${title('projects','<button class="small-btn blue" data-page-jump="market">＋ 创建项目</button>')}
-${flow(1)}<div class="panel"><div class="panel-head"><h2>项目组合</h2><span>共 6 个项目 · 以下均为比赛演示数据</span></div>
-${project('亿万总裁的秘密新娘','美国 · 霸总爱情','发行前','88','68','30%','秘')}
-${project('被遗忘的狼王新娘','美国 / 英国 · 狼人爱情','投放中','84','31','41%','狼',true)}
-${project('母亲，请别再伤害我','菲律宾 · 家庭复仇','项目策划','82','24','—','母')}
-${project('她从火光中归来','日本 · 都市复仇','本土化中','76','42','25%','归')}
+${flow(1)}<div class="panel"><div class="panel-head"><h2>项目组合</h2><span>共 5 个项目 · 以下均为比赛演示数据</span></div>
+${project('亿万总裁的秘密新娘','美国 · 霸总爱情','发行前','88','68','30%','us-billionaire.png')}
+${project('极夜列车','俄罗斯 · 家庭悬疑','本土化中','85','39','34%','russia-night-train.png')}
+${project('消失的第七码头','法国 / 德国 · 艺术犯罪','项目策划','79','46','—','europe-art-crime.png')}
+${project('母亲，请别再伤害我','菲律宾 · 家庭复仇','风险复核','82','24','28%','philippines-family.png')}
+${project('她从火光中归来','日本 · 都市复仇','投放中','76','42','25%','japan-rebirth.png',true)}
 </div>`,
 
 market: () => `${title('market','<button class="small-btn">保存草稿</button><button class="small-btn blue" id="market-analyze">开始全球市场分析</button>')}
@@ -82,7 +83,7 @@ ${flow(5)}<section class="panel next-project"><div class="panel-head"><h2>AI全�
 <div class="split" style="margin-top:16px"><section class="panel"><div class="panel-head"><h2>决策依据追溯</h2><span>可解释AI</span></div><div class="activity-list">${activity('01','市场雷达：美国机会指数88，但霸总题材竞争强度高。','建议叠加家庭复仇')}${activity('02','风险闸门：发现AI人物肖像授权与合成内容标识问题。','发布前完成整改')}${activity('03','本土化实验室：身份反转过晚，部分台词存在文化折损。','前置冲突并重写表达')}${activity('04','运营驾驶舱：TikTok ROI 238%，第4集留存降至49%。','调整预算与剧情结构')}</div></section><section class="panel"><div class="panel-head"><h2>下一部项目草案</h2><span>AI已预填</span></div><div class="form-grid">${field('项目代号','重生后，我夺回了一切')}${select('目标市场',['美国 · 女性25–34岁'])}${select('核心题材',['家庭复仇 + 情感关系'])}${field('建议集数','80–100 集')}</div><div class="action-panel"><p>创建后将重新进入“市场 → 内容 → 风险 → 发行 → 数据”闭环。</p><button class="scan-btn" id="create-next">创建下一部项目</button></div></section></div>`
 };
 
-function project(name,meta,status,opp,risk,roi,poster,live=false){return `<div class="project-card"><div class="project-poster">${poster}</div><div><h3>《${name}》</h3><p>${meta}</p></div><div class="project-stat"><span>项目阶段</span><b class="status ${live?'live':''}">${status}</b></div><div class="project-stat hide-tablet"><span>机会指数</span><strong>${opp}</strong></div><div class="project-stat hide-tablet"><span>风险指数</span><strong>${risk}</strong></div><div class="project-stat"><span>${live?'当前':'预测'}ROI</span><strong>${roi}</strong></div><button class="enter-link" data-page-jump="market">进入项目 →</button></div>`}
+function project(name,meta,status,opp,risk,roi,cover,live=false){return `<div class="project-card"><img class="project-poster" src="assets/covers/${cover}" alt="《${name}》封面"><div><h3>《${name}》</h3><p>${meta}</p></div><div class="project-stat"><span>项目阶段</span><b class="status ${live?'live':''}">${status}</b></div><div class="project-stat hide-tablet"><span>机会指数</span><strong>${opp}</strong></div><div class="project-stat hide-tablet"><span>风险指数</span><strong>${risk}</strong></div><div class="project-stat"><span>${live?'当前':'预测'}ROI</span><strong>${roi}</strong></div><button class="enter-link" data-page-jump="market">进入项目 →</button></div>`}
 function activity(icon,text,time){return `<div class="activity"><i>${icon}</i><div><p>${text}</p><small>${time}</small></div></div>`}
 function field(label,value){return `<div class="field"><label>${label}</label><input value="${value}"></div>`}
 function select(label,opts){return `<div class="field"><label>${label}</label><select>${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`}

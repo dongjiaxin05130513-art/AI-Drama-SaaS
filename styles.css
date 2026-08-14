@@ -21,3 +21,8 @@
 .hero-copy>p{max-width:650px;padding:12px 20px;border:1px solid rgba(255,255,255,.82);border-radius:18px;background:rgba(255,255,255,.6);backdrop-filter:blur(12px);box-shadow:0 10px 35px rgba(48,67,102,.08),0 1px 0 rgba(255,255,255,.9);color:#354258;font-weight:500;text-shadow:0 1px 0 rgba(255,255,255,.85)}
 .decision-preview{right:2.2vw;top:27%;width:264px;padding:22px;transform:rotate(1deg)}
 @media(max-width:1100px){.hero-copy{width:min(800px,90vw)}}
+
+/* 项目封面使用真实竖版海报，缩略状态仍可识别题材 */
+.poster-mini,.project-poster{object-fit:cover;object-position:center;border:1px solid rgba(255,255,255,.15)}
+.poster-mini{display:block}
+.project-poster{display:block;box-shadow:0 5px 14px rgba(22,31,48,.18)}
