@@ -3,8 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "preview": "node server.mjs dist",
     "start": "node server.mjs"
   }
 }

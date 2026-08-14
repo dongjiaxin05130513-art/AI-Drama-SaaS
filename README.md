@@ -12,6 +12,26 @@ npm run dev
 
 项目不依赖第三方前端框架或在线接口，可直接离线演示。页面数据均为比赛用途的模拟数据。
 
+## 生产构建
+
+```bash
+npm run build
+npm run preview
+```
+
+生产文件输出到 `dist/`。
+
+## Cloudflare 部署
+
+Cloudflare Pages 配置：
+
+- Build command：`npm run build`
+- Build output directory：`dist`
+- Root directory：留空（仓库根目录）
+- 环境变量：不需要
+
+Cloudflare Workers 静态资源部署也已通过 `wrangler.jsonc` 配置。构建完成后可使用 Wrangler 发布 `dist/`。
+
 ## 推荐 3 分钟演示路径
 
 1. 公开首页：30 秒说明目标用户、痛点与产品闭环。

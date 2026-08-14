@@ -1,9 +1,9 @@
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, resolve } from "node:path";
 
-const root = process.cwd();
-const port = Number(process.env.PORT || 4188);
+const root = resolve(process.cwd(), process.argv[2] || ".");
+const port = Number(process.env.PORT || process.argv[3] || 4188);
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml" };
 
 http.createServer(async (req, res) => {
