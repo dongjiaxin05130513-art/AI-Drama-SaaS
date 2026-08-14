@@ -32,9 +32,9 @@ dashboard: () => `${title('dashboard','<button class="small-btn">导出决策简
 ${metrics([['进行中项目','5','+2 本月','▣'],['已分析市场','12','覆盖5个区域','◎'],['待处理高风险','8','其中2项紧急','!'],['项目平均预测ROI','31.8%','+4.2% 较上月','↗']])}
 <div class="dashboard-grid">
   <section class="panel"><div class="panel-head"><h2>我的短剧项目</h2><button data-page-jump="projects">查看全部 →</button></div>
-    ${project('亿万总裁的秘密新娘','美国 · 霸总爱情','发行前','88','68','30%','us-billionaire.png')}
-    ${project('极夜列车','俄罗斯 · 家庭悬疑','本土化中','85','39','34%','russia-night-train.png')}
-    ${project('消失的第七码头','法国 / 德国 · 艺术犯罪','项目策划','79','46','—','europe-art-crime.png')}
+    ${project('亿万总裁的秘密新娘','中国制作 → 美国 · 霸总爱情','发行前','88','68','30%','us-billionaire.png')}
+    ${project('极夜列车','中国制作 → 俄罗斯 · 家庭悬疑','本土化中','85','39','34%','russia-night-train.png')}
+    ${project('消失的第七码头','中国制作 → 法国 / 德国 · 艺术犯罪','项目策划','79','46','—','europe-art-crime.png')}
   </section>
   <section class="panel"><div class="panel-head"><h2>AI决策动态</h2><span>持续更新</span></div><div class="activity-list">
     ${activity('↗','美国女性向情感短剧近期竞争热度持续较高。','市场机会雷达 · 12分钟前')}
@@ -47,16 +47,16 @@ ${metrics([['进行中项目','5','+2 本月','▣'],['已分析市场','12','�
 
 projects: () => `${title('projects','<button class="small-btn blue" data-page-jump="market">＋ 创建项目</button>')}
 ${flow(1)}<div class="panel"><div class="panel-head"><h2>项目组合</h2><span>共 5 个项目 · 以下均为比赛演示数据</span></div>
-${project('亿万总裁的秘密新娘','美国 · 霸总爱情','发行前','88','68','30%','us-billionaire.png')}
-${project('极夜列车','俄罗斯 · 家庭悬疑','本土化中','85','39','34%','russia-night-train.png')}
-${project('消失的第七码头','法国 / 德国 · 艺术犯罪','项目策划','79','46','—','europe-art-crime.png')}
-${project('母亲，请别再伤害我','菲律宾 · 家庭复仇','风险复核','82','24','28%','philippines-family.png')}
-${project('她从火光中归来','日本 · 都市复仇','投放中','76','42','25%','japan-rebirth.png',true)}
+${project('亿万总裁的秘密新娘','中国制作 → 美国 · 霸总爱情','发行前','88','68','30%','us-billionaire.png')}
+${project('极夜列车','中国制作 → 俄罗斯 · 家庭悬疑','本土化中','85','39','34%','russia-night-train.png')}
+${project('消失的第七码头','中国制作 → 法国 / 德国 · 艺术犯罪','项目策划','79','46','—','europe-art-crime.png')}
+${project('母亲，请别再伤害我','中国制作 → 菲律宾 · 家庭复仇','风险复核','82','24','28%','philippines-family.png')}
+${project('她从火光中归来','中国制作 → 日本 · 都市复仇','投放中','76','42','25%','japan-rebirth.png',true)}
 </div>`,
 
 market: () => `${title('market','<button class="small-btn">保存草稿</button><button class="small-btn blue" id="market-analyze">开始全球市场分析</button>')}
 ${flow(0)}<div class="split"><section class="panel"><div class="panel-head"><h2>项目分析条件</h2><span>基础信息</span></div><div class="form-grid">
-${field('项目名称','亿万总裁的秘密新娘')}${select('短剧题材',['霸总爱情','狼人爱情','家庭复仇'])}${select('目标用户',['女性 25–34岁','女性 18–24岁','泛用户'])}${field('预计制作成本','¥120,000')}${field('预计推广预算','¥80,000')}${select('内容语言',['中文原版 / 英语适配','中文原版 / 俄语适配','中文原版 / 多语言适配'],'content-language')}${field('集数','100 集')}${select('已有目标国家',['美国','俄罗斯','菲律宾','日本'],'target-country')}</div><div class="action-panel"><p>选择国家后，将生成该国专项适配风险；右侧全球推荐排名保持独立。</p><button class="scan-btn" id="market-run">生成所选国家评估</button></div></section>
+${field('项目名称','亿万总裁的秘密新娘')}${field('内容来源国','中国','readonly')}${select('短剧题材',['霸总爱情','狼人爱情','家庭复仇'])}${select('目标用户',['女性 25–34岁','女性 18–24岁','泛用户'])}${field('预计制作成本','¥120,000')}${field('预计推广预算','¥80,000')}${select('内容语言',['中文原版 / 英语适配','中文原版 / 俄语适配','中文原版 / 多语言适配'],'content-language')}${field('集数','100 集')}${select('计划出海国家',['美国','俄罗斯','菲律宾','日本'],'target-country')}</div><div class="action-panel"><p>中国团队制作，面向全球发行；选择国家后生成该市场专项适配风险。</p><button class="scan-btn" id="market-run">生成所选国家评估</button></div></section>
 <section class="panel"><div class="panel-head"><h2>推荐市场排名</h2><span>综合机会指数</span></div><div class="ranking">
 ${market('01','美国',88,88,91,62,true)}${market('02','俄罗斯',85,84,78,58)}${market('03','菲律宾',82,85,66,35)}</div></section></div>
 <section class="panel country-assessment" id="country-assessment" style="margin-top:16px">${countryAssessment('美国')}</section>
@@ -93,7 +93,7 @@ ${flow(5)}<section class="panel next-project"><div class="panel-head"><h2>AI全�
 
 function project(name,meta,status,opp,risk,roi,cover,live=false){return `<div class="project-card"><img class="project-poster" src="assets/covers/${cover}" alt="《${name}》封面"><div><h3>《${name}》</h3><p>${meta}</p></div><div class="project-stat"><span>项目阶段</span><b class="status ${live?'live':''}">${status}</b></div><div class="project-stat hide-tablet"><span>机会指数</span><strong>${opp}</strong></div><div class="project-stat hide-tablet"><span>风险指数</span><strong>${risk}</strong></div><div class="project-stat"><span>${live?'当前':'预测'}ROI</span><strong>${roi}</strong></div><button class="enter-link" data-page-jump="market">进入项目 →</button></div>`}
 function activity(icon,text,time){return `<div class="activity"><i>${icon}</i><div><p>${text}</p><small>${time}</small></div></div>`}
-function field(label,value){return `<div class="field"><label>${label}</label><input value="${value}"></div>`}
+function field(label,value,mode=''){return `<div class="field"><label>${label}</label><input value="${value}" ${mode==='readonly'?'readonly aria-readonly="true"':''}></div>`}
 function select(label,opts,id=''){return `<div class="field"><label>${label}</label><select ${id?`id="${id}"`:''}>${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`}
 function upload(label,name,state){return `<div class="field"><label>${label}</label><div style="border:1px dashed #ccd6e4;border-radius:9px;padding:13px;font-size:10px;display:flex;justify-content:space-between"><span>${name}</span><b class="${state==='✓'?'positive':''}">${state}</b></div></div>`}
 function market(rank,name,score,demand,commerce,difficulty,recommended=false){return `<div class="market-card ${recommended?'recommended':''}" data-country="${name}" role="button" tabindex="0" title="点击生成${name}专项评估"><span class="rank">${rank} ${recommended?'· AI优先推荐':''}</span><h3>${name}<strong>${score}</strong></h3><div class="market-bars">${[['市场需求',demand],['商业化潜力',commerce],['本土化难度',difficulty]].map(([n,v])=>`<div><span>${n}</span><i class="bar"><i style="width:${v}%"></i></i><b>${v}</b></div>`).join('')}</div><div class="insight">${name==='美国'?'女性情感需求旺盛、商业化能力强；传统霸总竞争激烈，建议增加身份反转与家庭冲突。':name==='俄罗斯'?'情感伦理、身份反转与强冲突叙事具备测试空间；建议重点进行俄语台词、文化语境与发行渠道适配。':name==='菲律宾'?'家庭情感内容接受度高，本土化难度较低，适合验证增量题材。':'付费能力较好，但语言与文化表达需要精细适配。'}</div></div>`}
