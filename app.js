@@ -16,6 +16,13 @@ const pageMeta = {
   ai: ['AI决策中心', '串联市场、内容、风险与经营数据，明确下一步应该怎么做。']
 };
 
+const countryAssessments = {
+  '美国': { opportunity: 88, risk: 62, level: '中等风险', language: 38, culture: 55, channel: 82, languageTip: '英语表达需避免中式直译，建议强化年轻化语感。', advice: '商业化能力强，但霸总赛道竞争激烈，建议增加家庭冲突与身份反转。' },
+  '俄罗斯': { opportunity: 85, risk: 58, level: '中等风险', language: 72, culture: 58, channel: 64, languageTip: '当前为英语适配方案，与俄语市场不匹配，建议切换俄语本土化。', advice: '家庭悬疑与强冲突叙事具备测试空间，需重点适配俄语台词、文化语境与发行渠道。' },
+  '菲律宾': { opportunity: 82, risk: 35, level: '较低风险', language: 32, culture: 30, channel: 73, languageTip: '英语内容基础适配度较高，可进一步优化当地社交媒体表达。', advice: '家庭情感内容接受度高，适合以较低本土化成本验证增量题材。' },
+  '日本': { opportunity: 74, risk: 67, level: '中高风险', language: 78, culture: 69, channel: 61, languageTip: '需要日语重写而非直译，并调整人物关系中的礼貌层级。', advice: '都市复仇具备受众基础，但文化表达与叙事节奏需要精细适配。' }
+};
+
 const title = (id, actions = '') => `<div class="page-title"><div><h1>${pageMeta[id][0]}</h1><p>${pageMeta[id][1]}</p></div><div class="page-actions">${actions}</div></div>`;
 const metrics = (items) => `<div class="metrics">${items.map(([name,value,note,icon='◈'])=>`<div class="metric"><div class="metric-head"><span>${name}</span><i class="metric-icon">${icon}</i></div><strong>${value}</strong><small class="${note?.startsWith('+')?'positive':''}">${note||'&nbsp;'}</small></div>`).join('')}</div>`;
 const flow = (active=0) => `<div class="panel loop-progress"><div class="panel-head"><h2>项目决策链 · 《亿万总裁的秘密新娘》</h2><span>第一部的数据将沉淀为下一部的决策依据</span></div><div class="steps">${['选市场','查风险','做适配','算投入','看结果','再决策'].map((s,i)=>`${i?'<i></i>':''}<div class="step ${i<active?'done':i===active?'active':''}"><b>${i<active?'✓':i+1}</b><span>${s}</span></div>`).join('')}</div></div>`;
@@ -49,9 +56,10 @@ ${project('她从火光中归来','日本 · 都市复仇','投放中','76','42'
 
 market: () => `${title('market','<button class="small-btn">保存草稿</button><button class="small-btn blue" id="market-analyze">开始全球市场分析</button>')}
 ${flow(0)}<div class="split"><section class="panel"><div class="panel-head"><h2>项目分析条件</h2><span>基础信息</span></div><div class="form-grid">
-${field('项目名称','亿万总裁的秘密新娘')}${select('短剧题材',['霸总爱情','狼人爱情','家庭复仇'])}${select('目标用户',['女性 25–34岁','女性 18–24岁','泛用户'])}${field('预计制作成本','¥120,000')}${field('预计推广预算','¥80,000')}${select('内容语言',['中文原版 / 英语适配','中文原版 / 俄语适配','中文原版 / 多语言适配'])}${field('集数','100 集')}${select('已有目标国家',['美国','俄罗斯','菲律宾','日本'])}</div><div class="action-panel"><p>将基于模拟行业参数分析需求、竞争、商业化与本土化难度。</p><button class="scan-btn" id="market-run">开始全球市场分析</button></div></section>
+${field('项目名称','亿万总裁的秘密新娘')}${select('短剧题材',['霸总爱情','狼人爱情','家庭复仇'])}${select('目标用户',['女性 25–34岁','女性 18–24岁','泛用户'])}${field('预计制作成本','¥120,000')}${field('预计推广预算','¥80,000')}${select('内容语言',['中文原版 / 英语适配','中文原版 / 俄语适配','中文原版 / 多语言适配'],'content-language')}${field('集数','100 集')}${select('已有目标国家',['美国','俄罗斯','菲律宾','日本'],'target-country')}</div><div class="action-panel"><p>选择国家后，将生成该国专项适配风险；右侧全球推荐排名保持独立。</p><button class="scan-btn" id="market-run">生成所选国家评估</button></div></section>
 <section class="panel"><div class="panel-head"><h2>推荐市场排名</h2><span>综合机会指数</span></div><div class="ranking">
 ${market('01','美国',88,88,91,62,true)}${market('02','俄罗斯',85,84,78,58)}${market('03','菲律宾',82,85,66,35)}</div></section></div>
+<section class="panel country-assessment" id="country-assessment" style="margin-top:16px">${countryAssessment('美国')}</section>
 <section class="panel" style="margin-top:16px"><div class="panel-head"><h2>题材趋势与差异化机会</h2><span>近90天模拟趋势</span></div><div class="ranking">${trend('家庭复仇','↑ 31%','中','相比传统霸总题材，具备更高增长潜力与差异化空间。')}${trend('狼人爱情','↑ 18%','高','需求稳定，但头部内容集中，需要强化世界观设定。')}${trend('霸总爱情','↑ 6%','很高','商业化成熟但竞争拥挤，建议叠加身份反转与家庭冲突。')}</div></section>`,
 
 risk: () => `${title('risk','<button class="small-btn">查看规则依据</button><button class="small-btn blue" id="scan-start">开始风险扫描</button>')}
@@ -86,9 +94,10 @@ ${flow(5)}<section class="panel next-project"><div class="panel-head"><h2>AI全�
 function project(name,meta,status,opp,risk,roi,cover,live=false){return `<div class="project-card"><img class="project-poster" src="assets/covers/${cover}" alt="《${name}》封面"><div><h3>《${name}》</h3><p>${meta}</p></div><div class="project-stat"><span>项目阶段</span><b class="status ${live?'live':''}">${status}</b></div><div class="project-stat hide-tablet"><span>机会指数</span><strong>${opp}</strong></div><div class="project-stat hide-tablet"><span>风险指数</span><strong>${risk}</strong></div><div class="project-stat"><span>${live?'当前':'预测'}ROI</span><strong>${roi}</strong></div><button class="enter-link" data-page-jump="market">进入项目 →</button></div>`}
 function activity(icon,text,time){return `<div class="activity"><i>${icon}</i><div><p>${text}</p><small>${time}</small></div></div>`}
 function field(label,value){return `<div class="field"><label>${label}</label><input value="${value}"></div>`}
-function select(label,opts){return `<div class="field"><label>${label}</label><select>${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`}
+function select(label,opts,id=''){return `<div class="field"><label>${label}</label><select ${id?`id="${id}"`:''}>${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`}
 function upload(label,name,state){return `<div class="field"><label>${label}</label><div style="border:1px dashed #ccd6e4;border-radius:9px;padding:13px;font-size:10px;display:flex;justify-content:space-between"><span>${name}</span><b class="${state==='✓'?'positive':''}">${state}</b></div></div>`}
-function market(rank,name,score,demand,commerce,difficulty,recommended=false){return `<div class="market-card ${recommended?'recommended':''}"><span class="rank">${rank} ${recommended?'· AI优先推荐':''}</span><h3>${name}<strong>${score}</strong></h3><div class="market-bars">${[['市场需求',demand],['商业化潜力',commerce],['本土化难度',difficulty]].map(([n,v])=>`<div><span>${n}</span><i class="bar"><i style="width:${v}%"></i></i><b>${v}</b></div>`).join('')}</div><div class="insight">${name==='美国'?'女性情感需求旺盛、商业化能力强；传统霸总竞争激烈，建议增加身份反转与家庭冲突。':name==='俄罗斯'?'情感伦理、身份反转与强冲突叙事具备测试空间；建议重点进行俄语台词、文化语境与发行渠道适配。':name==='菲律宾'?'家庭情感内容接受度高，本土化难度较低，适合验证增量题材。':'付费能力较好，但语言与文化表达需要精细适配。'}</div></div>`}
+function market(rank,name,score,demand,commerce,difficulty,recommended=false){return `<div class="market-card ${recommended?'recommended':''}" data-country="${name}" role="button" tabindex="0" title="点击生成${name}专项评估"><span class="rank">${rank} ${recommended?'· AI优先推荐':''}</span><h3>${name}<strong>${score}</strong></h3><div class="market-bars">${[['市场需求',demand],['商业化潜力',commerce],['本土化难度',difficulty]].map(([n,v])=>`<div><span>${n}</span><i class="bar"><i style="width:${v}%"></i></i><b>${v}</b></div>`).join('')}</div><div class="insight">${name==='美国'?'女性情感需求旺盛、商业化能力强；传统霸总竞争激烈，建议增加身份反转与家庭冲突。':name==='俄罗斯'?'情感伦理、身份反转与强冲突叙事具备测试空间；建议重点进行俄语台词、文化语境与发行渠道适配。':name==='菲律宾'?'家庭情感内容接受度高，本土化难度较低，适合验证增量题材。':'付费能力较好，但语言与文化表达需要精细适配。'}</div></div>`}
+function countryAssessment(country){const d=countryAssessments[country]||countryAssessments['美国'];return `<div class="panel-head"><div><h2>${country}专项适配评估</h2><p>按当前选择国家生成 · 不改变全球推荐排名</p></div><span class="assessment-badge">已生成模拟评估</span></div><div class="assessment-grid"><div class="assessment-score"><small>市场机会指数</small><strong>${d.opportunity}<em>/100</em></strong><span>${country==='美国'?'全球推荐第1':'当前国家专项结果'}</span></div><div class="assessment-score risk"><small>适配风险指数</small><strong>${d.risk}<em>/100</em></strong><span>${d.level}</span></div><div class="assessment-factor"><div><span>语言适配风险</span><b>${d.language}</b></div><i><i style="width:${d.language}%"></i></i><p>${d.languageTip}</p></div><div class="assessment-factor"><div><span>文化语境风险</span><b>${d.culture}</b></div><i><i style="width:${d.culture}%"></i></i><p>${d.advice}</p></div><div class="assessment-factor"><div><span>渠道适配度</span><b>${d.channel}</b></div><i class="safe-bar"><i style="width:${d.channel}%"></i></i><p>指数基于比赛模拟参数，仅用于方案比较。</p></div></div>`}
 function trend(name,growth,level,text){return `<div class="market-card"><span class="rank">潜力题材</span><h3>${name}<strong>${growth}</strong></h3><p style="font-size:9px;color:#7f8b9d">竞争程度：${level}</p><div class="insight">${text}</div></div>`}
 function riskItem(name,desc,level){const cls=level==='高风险'?'high':level==='中风险'?'mid':'low';return `<div class="risk-item"><div><h4>${name}</h4><p>${desc}</p></div><span class="tag ${cls}">${level}</span></div>`}
 function plan(name,roi,risk,tiktok,youtube,platform,revenue,profit,recommended=false){return `<div class="plan-card ${recommended?'recommended':''}">${recommended?'<span class="ai-recommend">AI推荐</span>':''}<h3>${name}</h3><p style="font-size:9px;color:#7d899b">风险：<b>${risk}</b></p><div class="allocation"><i style="width:${tiktok}%"></i><i style="width:${youtube}%"></i><i style="width:${platform}%"></i></div><div class="allocation-legend"><span><i class="tk"></i>TikTok</span><span><i class="yt"></i>YouTube</span><span><i class="short"></i>短剧平台</span></div><div class="money-row"><span>TikTok</span><b>¥${tiktok*800}</b></div><div class="money-row"><span>YouTube</span><b>¥${youtube*800}</b></div><div class="money-row platform-row"><span>短剧平台<small>如 DramaWave、ReelShort</small></span><b>¥${platform*800}</b></div><div class="plan-kpi"><div><small>预测ROI</small><strong>${roi}</strong></div><div><small>预计利润</small><strong>${profit}</strong></div></div><p style="font-size:8px;color:#929dae">预计收入 ${revenue} · 总成本 ¥200,000</p></div>`}
@@ -107,9 +116,20 @@ function enterApp(page='dashboard') { landing.hidden=true; app.hidden=false; ren
 function showToast(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}
 function bindActions(){
   screen.querySelectorAll('[data-page-jump]').forEach(b=>b.onclick=()=>render(b.dataset.pageJump));
-  ['market-run','market-analyze'].forEach(id=>{const b=document.querySelector(`#${id}`);if(b)b.onclick=()=>{b.textContent='AI 正在分析全球市场…';b.disabled=true;setTimeout(()=>{b.textContent='分析已完成 ✓';showToast('全球市场分析完成：美国机会指数 88');},1200)}});
+  const countrySelect=document.querySelector('#target-country');
+  if(countrySelect){
+    const refreshSelection=()=>{screen.querySelectorAll('.market-card[data-country]').forEach(card=>card.classList.toggle('selected-market',card.dataset.country===countrySelect.value));const run=document.querySelector('#market-run');if(run&&!run.disabled)run.textContent=`生成${countrySelect.value}专项评估`};
+    countrySelect.onchange=refreshSelection;
+    refreshSelection();
+    ['market-run','market-analyze'].forEach(id=>{const b=document.querySelector(`#${id}`);if(b)b.onclick=()=>runMarketAssessment(b,countrySelect.value)});
+    screen.querySelectorAll('.market-card[data-country]').forEach(card=>{card.onclick=()=>{countrySelect.value=card.dataset.country;refreshSelection();runMarketAssessment(document.querySelector('#market-run'),card.dataset.country)};card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}}});
+  }
   ['scan-run','scan-start'].forEach(id=>{const b=document.querySelector(`#${id}`);if(b)b.onclick=()=>runScan(b)});
   const create=document.querySelector('#create-next')||document.querySelector('#new-project'); if(create)create.onclick=()=>showToast('已基于上一部数据创建新项目草案');
+}
+function runMarketAssessment(button,country){
+  if(!button)return;button.disabled=true;const oldText=button.textContent;button.textContent=`AI 正在生成${country}评估…`;
+  setTimeout(()=>{const target=document.querySelector('#country-assessment');if(target)target.innerHTML=countryAssessment(country);screen.querySelectorAll('.market-card[data-country]').forEach(card=>card.classList.toggle('selected-market',card.dataset.country===country));button.disabled=false;button.textContent=button.id==='market-analyze'?'重新分析全球市场':`已生成${country}评估 ✓`;showToast(`${country}专项评估完成：适配风险指数 ${countryAssessments[country].risk}`)},900)
 }
 function runScan(button){
   button.disabled=true;const panel=screen.querySelector('.split .panel');const overlay=document.createElement('div');overlay.className='scan-overlay';overlay.innerHTML='<div><div class="scanner"></div><p id="scan-status">正在识别AI生成内容……</p></div>';panel.append(overlay);
